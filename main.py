@@ -9,8 +9,12 @@ solde     = 25000
 # --- Règles métier ---
 MONTANT_MIN = 100
 SOLDE_MAX   = 2000000
-
+operation_reussie = False
 frais=0
+
+#Pour les couleurs 
+ ROUGE = "\033[91m"
+ RESET = "\033[0m"
 
 # TODO 1 : afficher l'en-tête (numéro masqué, solde formaté)
 print("==============================")
@@ -18,56 +22,52 @@ print(f"{'PyMoney v 0.1':>20}")
 print("==============================")
 print(f"Titulaire : {titulaire}")
 print(f"Compte : {numero[:2]}****{numero[-4:]}")
-print(f"Solde : {solde} CFA")
+if solde<1000 :
+    print(f" Solde : { ROUGE solde RESET }")
+else:
+    print(f" Solde : {solde}")
+
 print("------------------------------")
 # TODO 2 : afficher le menu et demander le choix
 print("1.Dépot\n2.Retrait")
 choix = input("Votre choix : ")
 # TODO 3 : demander le montant
-montant = 0
-montant =input("Veillez entrer le montant ")
-if (montant.isdigit()):
-    montant = int(montant)
-else:
-    print("Montant doit etre un nombre !!!")
-    montant =0
+montant = input("Veillez entrer le montant ")
 # TODO 4 : traiter le dépôt
 if(choix == '1'):
         if(montant < 100):
             print("Refusé : montant minimum")
-        elif(montant+solde >SOLDE_MAX):
-            print(f"Le montant maximal de depot est {SOLDE_MAX-solde}")
+        elif(montant+solde >200000):
+            print(f"Le montant maximal de depot est {SOLDE_MAX-montant}")
         else:
             solde += montant
             print(f"Dépot OK, solde {solde}")
+            operation_reussie = True
 # TODO 5 : traiter le retrait (calcul des frais, vérification du solde)
-elif(choix == '2'): 
+if(choix == '2'): 
     if(montant < 100) :
-        print(f"Refusé : montant minimum")
+        print(f"Refusé : montant minimum") 
     elif(montant >500000):
-        print(f"Refuse : Le montant dépasse le maximum qui est : 500000")
+        print(f"Refuse : Le montant depasse le maximum qui est : 500000")
     else:
         if(montant<=5000):frais=50
         elif(montant<=20000):frais=150
         elif(montant<=100000):frais=400
         elif(montant<=500000):frais=1000
         else : frais=0
-        if(montant+frais>solde):
+        if(montant+fraissolde):
             print(f"{montant+frais}>={solde}")
             print(f"Votre solde est insuffisant pour effectué cette opération. ")    
         else : 
-            solde -=(montant+frais)
-            print(f"Retrait reussi✅✅ Frais :{frais} Solde :{solde}")
-else:
-    print("Choix invalide")       
+            if(input("Voulez vous confirmer le retrait? \n o pour oui ou n pour non")==o):
+                solde -=(montant+frais)
+                print(f"Retrait reussi✅✅ Frais :{frais} Solde :{solde}")
+                operation_reussie =True
 # TODO 6 : afficher le reçu
-print("------------------------------")
+2`qui!  (52w"------------------------------")
 print("RECU")
-if choix ==1 : print(f"{'Opération : ' :<10} Dépot")
-elif choix ==2 : print(f"{'Opération : ':<10} Retrait")
-print(f"Montant {montant} FCFA")
-print(f"{'Frais : ':<10} {frais}")
-print(f"{'Solde : ':<10} {solde}")
-
-
-
+if operation_reussie :
+    if choix =='1': print(f"{'Opération : ' :<10} Dépot")
+    elif choix =='2' and  : print(f"{'Opération : ':<10} Retrait")
+    print(f"{'Frais : ':<10} {frais}5")
+    print(f"{'Solde : ':<10} {solde}")
